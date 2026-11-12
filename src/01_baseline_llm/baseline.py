@@ -1,33 +1,12 @@
-"""
-Layer 1 — Plain LLM, no special setup.
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-This is version 1 of your evaluation baseline (Section 7 of the brief).
-Run this first, then compare against your prompted and RAG versions.
-"""
+from common import ask, MODELS
 
-import os
-import anthropic
+question = ("Eine Scherbe ist rotbraun, hart gebrannt, hat feine Sandmagerung "
+            "und eine glatte Oberfläche. Um welche Keramik könnte es sich handeln?")
 
-client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
-
-MODEL = "claude-opus-4-5"  # change to compare models; try at least two
-SYSTEM_PROMPT = "You are a helpful assistant."  # plain, no project-specific framing
-
-
-def ask(question: str) -> str:
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=1024,
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": question}],
-    )
-    return response.content[0].text
-
-
-if __name__ == "__main__":
-    # Load your evaluation questions from src/evaluation/questions.md
-    # and run each one here, logging the output for comparison.
-    sample = "TODO: replace with one of your evaluation questions"
-    print(f"Model: {MODEL}")
-    print(f"Q: {sample}")
-    print(f"A: {ask(sample)}")
+for model in MODELS:
+    print(f"\n--- {model} ---")
+    print(ask(question, model))
