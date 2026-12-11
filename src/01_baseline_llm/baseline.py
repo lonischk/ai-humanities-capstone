@@ -4,8 +4,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common import ask, MODELS
 
-question = ("Eine Scherbe ist rotbraun, hart gebrannt, hat feine Sandmagerung "
-            "und eine glatte Oberfläche. Um welche Keramik könnte es sich handeln?")
+question = ("A sherd is reddish-brown, hard-fired, has fine sand temper "
+            "and a smooth surface. What kind of pottery could it be?")
 
 for model in MODELS:
     print(f"\n--- {model} ---")

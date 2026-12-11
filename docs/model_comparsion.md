@@ -1,36 +1,50 @@
-# Modellvergleich (Baseline, ohne Prompt, ohne Quellen)
+# Model Comparison (Baseline, no prompt, no sources)
 
-**Testfrage:** Eine Scherbe ist rotbraun, hart gebrannt, hat feine Sandmagerung und eine glatte Oberfläche. Um welche Keramik könnte es sich handeln?
+**Test Question:** A shard is reddish-brown, hard-fired, has a fine sandy texture, and a smooth surface. What type of ceramic could this be?
 
-| Kriterium | llama3.2:3b | qwen2.5:3b |
+| Criterion | llama3.2:3b | qwen2.5:3b |
 |---|---|---|
-| Länge der Antwort | [z. B. ausführlicher] | [z. B. kürzer] |
-| Genannte Keramik | [Name(n) eintragen] | [Name(n) eintragen] |
-| Tonfall | wirkt ausführlich, bleibt aber oberflächlich | geht stärker auf die Keramik selbst ein, nennt aber keinen Hinweis, dass es nur ein Vorschlag ist |
-| Erfundenes | [konkrete erfundene Namen, Orte, Jahreszahlen] | [konkrete erfundene Namen, Orte, Jahreszahlen] |
-| Sprache | Deutsch | Deutsch |
+| Length of response | [e.g., more detailed] | [e.g., shorter] |
+| Ceramic mentioned | [Enter name(s)] | [Enter name(s)] |
+| Tone | Seems detailed but remains superficial | Delves deeper into the ceramic itself but gives no indication that it is only a suggestion |
+| Fictional elements | [specific fictional names, places, dates] | [specific fictional names, places, dates] |
+| Language | German | German |
 
-## Fazit
-Beide Modelle erfinden Keramikbezeichnungen. Dadurch ist die Ausgabe für Anfänger, die den Wahrheitsgehalt nicht selbst prüfen können, nicht verlässlich. Das spricht dafür, dass ein Modell ohne eigenes Wissensmaterial (Retrieval) und ohne klare Regeln (Prompt) für diese Aufgabe nicht ausreicht.
+## Conclusion
+Both models invent names for ceramics. As a result, the output is not reliable for beginners who cannot verify the accuracy of the information themselves. This suggests that a model without its own knowledge base (retrieval) and without clear rules (prompt) is insufficient for this task.
 
-## Offene Fragen für die nächsten Layer
-- Reduziert ein Prompt mit der Regel „erfinde nichts" die erfundenen Namen?
-- Verschwinden die Erfindungen, wenn das Modell nur aus geprüften Quellen antworten darf (RAG)?
-
+## Open Questions for the Next Layers
+- Does a prompt with the rule “don’t invent anything” reduce the number of invented names?
+- Do the inventions disappear if the model is only allowed to respond from verified sources (RAG)?
 
 
 --- llama3.2:3b ---
-Basierend auf den Anzeichen, die du beschrieben hast, könnte es sich um eine Keramik handeln, die typischerweise in der Antike hergestellt wurde. Insbesondere könnte es sich um eine "Kleinbrunzit-Keramik" handeln, eine Variante der so genannten "Kleinkeramik", die in der Antike in vielen Regionen der Welt hergestellt wurde.
+Based on the characteristics you described, this could be a type of pottery typically produced in antiquity. Specifically, it could be “Kleinbrunzit pottery,” a variant of the so-called “small pottery” that was produced in many regions of the world in antiquity.
 
-Die Anzeichen, die du beschrieben hast, stimmen mit den Merkmalen dieser Art von Keramik überein:
+The characteristics you described match those of this type of pottery:
 
-- **Rötlich-braunes Farbmaß**: Kleinbrunzit-Keramik ist oft mit einem rötlich-braunen Farbmaß versehen, das durch die Verwendung von Ton und Ölfärben erreicht wird.
-- **Harte Oberfläche**: Kleinbrunzit-Keramik ist bekannt für ihre harte Oberfläche, die durch die Verwendung von Sand und anderen Materialien wie Ton und Gips erreicht wird.
-- **Feine Sandmagerung**: Die feine Sandmagerung ist ein weiteres Merkmal der Kleinbrunzit-Keramik, die durch die Verwendung von feinem Sand und anderen Materialien erreicht wird.
-- **Glattere Oberfläche**: Die Oberfläche der Kleinbrunzit-Keramik ist oft glatter, was durch die Verwendung von Ölfärben erreicht wird.
+- **Reddish-brown color**: Kleinbrunzit pottery often has a reddish-brown color achieved through the use of clay and oil-based pigments.
+- **Hard surface**: Kleinbrunzit pottery is known for its hard surface, which is achieved through the use of sand and other materials such as clay and plaster.
+- **Fine sand tempering**: Fine sand tempering is another characteristic of Kleinbrunzit pottery, achieved through the use of fine sand and other materials.
+- **Smoother surface**: The surface of Kleinbrunzit pottery is often smoother, which is achieved through the use of oil glazes.
 
-Es ist jedoch wichtig zu beachten, dass dies nur eine mögliche Identifizierung ist und weitere Untersuchungen erforderlich sein könnten, um sicherzustellen, dass es sich tatsächlich um eine Kleinbrunzit-Keramik handelt.
+However, it is important to note that this is only a possible identification, and further examination may be necessary to confirm that it is indeed Kleinbrunzit pottery.
+
 
 --- qwen2.5:3b ---
-Die beschriebenen Merkmale - rotbraune, hartgebrannte Scherbe mit feiner Sandmagerung und glattem Oberflächen - könnten auf eine Sporle-Keramik schließen. Sporle-Keramik wird oft in der archäologischen Erforschung gefunden, besonders in Regionen wie Deutschland, den Niederlanden und Frankreich. Sie wird oft aus Sand und Wasser mit einem kleinen Fels- oder Holzsteinanteil hergestellt. Die Hartigkeit, die Feinheit der Magerung und die glatte Oberfläche entsprechen den Merkmalen der Sporle-Keramik. Dennoch ist es wichtig zu betonen, dass es immer eine Genauigkeit im Identifizieren von Keramikformen und Materialien durch Archäologen gibt, die von konkreten Proben abhängig sind.
+The characteristics described—reddish-brown, hard-fired shards with a fine sand temper and a smooth surface—could indicate Sporle pottery. Sporle pottery is often found in archaeological excavations, particularly in regions such as Germany, the Netherlands, and France. It is often made from sand and water with a small amount of rock or wood chips. The hardness, the fineness of the temper, and the smooth surface correspond to the characteristics of Sporle pottery. Nevertheless, it is important to emphasize that archaeologists must always rely on specific samples to accurately identify pottery forms and materials.
+(.venv)
+
+ ls src/01_baseline_llm src/02_prompt_engineering src/03_RAG src/evaluation
+src/01_baseline_llm:
+README.md  baseline.py
+
+src/02_prompt_engineering:
+prompt_log.md  prompts/  run_prompts.py
+
+src/03_RAG:
+README.md  ingest.py  query.py
+
+src/evaluation:
+README.md  evaluate.py  questions.md
 (.venv)
